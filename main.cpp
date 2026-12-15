@@ -1,9 +1,37 @@
 #include "Task.hpp"
+#include <sstream>
 #include <iostream>
 #include <vector>
+#include <fstream>
+void saveFile(std::vector<Task>& list){
+std::ofstream ff("task.txt");
+if(ff.is_open()){
+for(const Task& t : list)
+{
+ff << t.getIsCompleted() << "|" << t.getContent() << "|" << t.getDeadline() << "\n";
+}
+}
+}
+void readFile(std::vector<Task>& list){
+std::ifstream ff("task.txt");
+std::string line;
+while(std::getline(ff,line)){
+std::stringstream ss(line);
+std::string statusStr , contentStr , deadlineStr;
+
+std::getline(ss,statusStr,'|');
+std::getline(ss,contentStr,'|');
+std::getline(ss,deadlineStr);
+
+bool isCompleted = (statusStr == "1");
+
+list.emplace_back(contentStr,deadlineStr,isCompleted);
+}
+}
 int main(){
 	std::vector<Task> list;
 	bool CloseProgram = false;
+readFile(list);
 	while(!CloseProgram){
 		std::cout << "Press 1 for Viewing Your tasks" << std::endl;
 		std::cout << "Press 2 for adding a task" << std::endl;
@@ -35,9 +63,11 @@ int main(){
 				std::cin.ignore();
 				if(input3 < 1 || input3 > list.size()) continue;
 				if(input2 == 1){
-					list[input3-1].setIsCompleted(true);	
+					list[input3-1].setIsCompleted(true);
+					saveFile(list);
 				}else if(input2 == 2){
 					list.erase(list.begin() + input3 - 1);
+					saveFile(list);
 				}
 				else {
 				std::cout << "Invalid Option" << std::endl;
@@ -55,6 +85,7 @@ int main(){
 			std::string Deadline;
 			std::getline(std::cin,Deadline);
 			list.emplace_back(material,Deadline,false);
+			saveFile(list);
 		}
 	}
 	return 0;
