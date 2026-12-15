@@ -1,1 +1,1 @@
-1|Learning Vim.|Saturday
+1|Learning.|Saturday
