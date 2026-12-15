@@ -4,34 +4,34 @@
 #include <vector>
 #include <fstream>
 void saveFile(std::vector<Task>& list){
-std::ofstream ff("task.txt");
-if(ff.is_open()){
-for(const Task& t : list)
-{
-ff << t.getIsCompleted() << "|" << t.getContent() << "|" << t.getDeadline() << "\n";
-}
-}
+	std::ofstream ff("task.txt");
+	if(ff.is_open()){
+		for(const Task& t : list)
+		{
+			ff << t.getIsCompleted() << "|" << t.getContent() << "|" << t.getDeadline() << "\n";
+		}
+	}
 }
 void readFile(std::vector<Task>& list){
-std::ifstream ff("task.txt");
-std::string line;
-while(std::getline(ff,line)){
-std::stringstream ss(line);
-std::string statusStr , contentStr , deadlineStr;
+	std::ifstream ff("task.txt");
+	std::string line;
+	while(std::getline(ff,line)){
+		std::stringstream ss(line);
+		std::string statusStr , contentStr , deadlineStr;
 
-std::getline(ss,statusStr,'|');
-std::getline(ss,contentStr,'|');
-std::getline(ss,deadlineStr);
+		std::getline(ss,statusStr,'|');
+		std::getline(ss,contentStr,'|');
+		std::getline(ss,deadlineStr);
 
-bool isCompleted = (statusStr == "1");
+		bool isCompleted = (statusStr == "1");
 
-list.emplace_back(contentStr,deadlineStr,isCompleted);
-}
+		list.emplace_back(contentStr,deadlineStr,isCompleted);
+	}
 }
 int main(){
 	std::vector<Task> list;
 	bool CloseProgram = false;
-readFile(list);
+	readFile(list);
 	while(!CloseProgram){
 		std::cout << "Press 1 for Viewing Your tasks" << std::endl;
 		std::cout << "Press 2 for adding a task" << std::endl;
@@ -70,7 +70,7 @@ readFile(list);
 					saveFile(list);
 				}
 				else {
-				std::cout << "Invalid Option" << std::endl;
+					std::cout << "Invalid Option" << std::endl;
 				}
 			}
 		}
