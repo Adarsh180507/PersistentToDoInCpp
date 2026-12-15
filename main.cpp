@@ -33,17 +33,21 @@ int main(){
 				int input3;
 				std::cin >> input3;
 				std::cin.ignore();
+				if(input3 < 1 || input3 > list.size()) continue;
 				if(input2 == 1){
-					list[fmax(input3,list.size())-1].setIsCompleted(true);	
-				}else{
-					list.erase(list.begin() + fmax(input3,list.size()) - 1);
+					list[input3-1].setIsCompleted(true);	
+				}else if(input2 == 2){
+					list.erase(list.begin() + input3 - 1);
+				}
+				else {
+				std::cout << "Invalid Option" << std::endl;
 				}
 			}
 		}
 		else if(input == 3){
 			CloseProgram = true;
 		}
-		else {
+		else if(input == 2){
 			std::cout << "Enter the task content : " << std::endl;
 			std::string material;
 			std::getline(std::cin,material);
